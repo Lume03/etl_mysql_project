@@ -1,0 +1,169 @@
+2025-12-13 10:59:01 | INFO     | ************************************************************
+2025-12-13 10:59:01 | INFO     | INICIO DEL PIPELINE ETL
+2025-12-13 10:59:01 | INFO     | Execution ID: 28595f40
+2025-12-13 10:59:01 | INFO     | Inicio: 2025-12-13 10:59:01
+2025-12-13 10:59:01 | INFO     | ************************************************************
+2025-12-13 10:59:01 | INFO     | ============================================================
+2025-12-13 10:59:01 | INFO     | FASE: EXTRACT
+2025-12-13 10:59:01 | INFO     | ============================================================
+2025-12-13 10:59:01 | INFO     | Leyendo archivo: data\ventas_raw.csv
+2025-12-13 10:59:01 | INFO     |    Registros leídos: 10,050
+2025-12-13 10:59:01 | INFO     |    Columnas: 9
+2025-12-13 10:59:01 | INFO     |    Tamaño archivo: 0.91 MB
+2025-12-13 10:59:01 | INFO     |    Columnas: ['fecha', 'producto', 'categoria', 'cantidad', 'precio_unitario', 'total', 'cliente_id', 'region', 'vendedor']
+2025-12-13 10:59:01 | DEBUG    | Tipos de datos originales:
+2025-12-13 10:59:01 | DEBUG    |    fecha: object
+2025-12-13 10:59:01 | DEBUG    |    producto: object
+2025-12-13 10:59:01 | DEBUG    |    categoria: object
+2025-12-13 10:59:01 | DEBUG    |    cantidad: int64
+2025-12-13 10:59:01 | DEBUG    |    precio_unitario: float64
+2025-12-13 10:59:01 | DEBUG    |    total: float64
+2025-12-13 10:59:01 | DEBUG    |    cliente_id: object
+2025-12-13 10:59:01 | DEBUG    |    region: object
+2025-12-13 10:59:01 | DEBUG    |    vendedor: object
+2025-12-13 10:59:01 | INFO     | ============================================================
+2025-12-13 10:59:01 | INFO     | FASE: TRANSFORM
+2025-12-13 10:59:01 | INFO     | ============================================================
+2025-12-13 10:59:01 | INFO     |    Strings limpiados: 402
+2025-12-13 10:59:02 | INFO     |    Fechas convertidas (problemas: 0)
+2025-12-13 10:59:02 | INFO     |    Valores negativos corregidos: 50
+2025-12-13 10:59:02 | DEBUG    |    Nulls por columna:
+2025-12-13 10:59:02 | INFO     |    Valores nulos tratados: 0
+2025-12-13 10:59:02 | INFO     |    Duplicados eliminados: 50
+2025-12-13 10:59:02 | INFO     |    Registros rechazados: 0
+2025-12-13 10:59:02 | INFO     |    Metadatos añadidos
+2025-12-13 10:59:02 | INFO     | ----------------------------------------
+2025-12-13 10:59:02 | INFO     | Resumen de Transformación:
+2025-12-13 10:59:02 | INFO     |    Registros originales: 10,050
+2025-12-13 10:59:02 | INFO     |    Registros finales: 10,000
+2025-12-13 10:59:02 | INFO     |    Tasa de rechazo: 0.00%
+2025-12-13 10:59:02 | INFO     | ============================================================
+2025-12-13 10:59:02 | INFO     | FASE: LOAD
+2025-12-13 10:59:02 | INFO     | ============================================================
+2025-12-13 10:59:02 | INFO     | Conectando a MySQL: localhost:3306
+2025-12-13 10:59:02 | INFO     | ✅ Conexión exitosa - MySQL Server v8.4.7
+2025-12-13 10:59:02 | INFO     |    Base de datos: etl_ventas
+2025-12-13 10:59:02 | INFO     | Verificando/creando tablas...
+2025-12-13 10:59:02 | ERROR    | Error ejecutando query: 1193 (HY000): Unknown system variable 'cutoff_date'
+2025-12-13 10:59:02 | WARNING  | SQL Warning: 1193 (HY000): Unknown system variable 'cutoff_date'
+2025-12-13 10:59:02 | ERROR    | Error ejecutando query: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+2025-12-13 10:59:02 | WARNING  | SQL Warning: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+2025-12-13 10:59:02 | ERROR    | Error ejecutando query: 1054 (42S22): Unknown column 'cutoff_date' in 'field list'
+2025-12-13 10:59:02 | WARNING  | SQL Warning: 1054 (42S22): Unknown column 'cutoff_date' in 'field list'
+2025-12-13 10:59:02 | ERROR    | Error ejecutando query: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'END //
+
+DELIMITER' at line 1
+2025-12-13 10:59:02 | WARNING  | SQL Warning: 1064 (42000): You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'END //
+
+DELIMITER' at line 1
+2025-12-13 10:59:02 | INFO     |    Tablas verificadas/creadas
+2025-12-13 10:59:02 | INFO     | Truncando tabla ventas...
+2025-12-13 10:59:02 | ERROR    | Error ejecutando query: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+2025-12-13 10:59:02 | INFO     | Conexión a MySQL cerrada
+2025-12-13 10:59:02 | ERROR    | ❌ ERROR EN ETL: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+2025-12-13 10:59:02 | INFO     | ************************************************************
+2025-12-13 10:59:02 | INFO     | RESUMEN DE EJECUCIÓN
+2025-12-13 10:59:02 | INFO     | ************************************************************
+2025-12-13 10:59:02 | INFO     | Estado: FAILED
+2025-12-13 10:59:02 | INFO     | Duración total: 1.34 segundos
+2025-12-13 10:59:02 | INFO     |    EXTRACT: 0.02s
+2025-12-13 10:59:02 | INFO     |    TRANSFORM: 1.16s
+2025-12-13 10:59:02 | INFO     | ************************************************************
+2025-12-13 10:59:02 | ERROR    | Error fatal: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+Traceback (most recent call last):
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\etl_pipeline.py", line 680, in <module>
+    result = run_etl()
+             ^^^^^^^^^
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\etl_pipeline.py", line 629, in run_etl
+    inserted, rejected_count = load(df_clean, rejected, execution_id)
+                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\etl_pipeline.py", line 512, in load
+    conn.execute("TRUNCATE TABLE ventas")
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\etl_pipeline.py", line 126, in execute
+    self.cursor.execute(query, params)
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\venv\Lib\site-packages\mysql\connector\cursor.py", line 617, in execute
+    self._handle_result(self._connection.cmd_query(stmt))
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\venv\Lib\site-packages\mysql\connector\opentelemetry\context_propagation.py", line 77, in wrapper
+    return method(cnx, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\venv\Lib\site-packages\mysql\connector\connection.py", line 843, in cmd_query
+    result = self._handle_result(self._send_cmd(ServerCmd.QUERY, query))
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\PLUS ADVANCE\Downloads\etl_mysql_project\venv\Lib\site-packages\mysql\connector\connection.py", line 620, in _handle_result
+    raise get_exception(packet)
+mysql.connector.errors.ProgrammingError: 1146 (42S02): Table 'etl_ventas.ventas' doesn't exist
+2025-12-13 11:00:36 | INFO     | ************************************************************
+2025-12-13 11:00:36 | INFO     | INICIO DEL PIPELINE ETL
+2025-12-13 11:00:36 | INFO     | Execution ID: 8d6d5a51
+2025-12-13 11:00:36 | INFO     | Inicio: 2025-12-13 11:00:36
+2025-12-13 11:00:36 | INFO     | ************************************************************
+2025-12-13 11:00:36 | INFO     | ============================================================
+2025-12-13 11:00:36 | INFO     | FASE: EXTRACT
+2025-12-13 11:00:36 | INFO     | ============================================================
+2025-12-13 11:00:36 | INFO     | Leyendo archivo: data\ventas_raw.csv
+2025-12-13 11:00:36 | INFO     |    Registros leídos: 10,050
+2025-12-13 11:00:36 | INFO     |    Columnas: 9
+2025-12-13 11:00:36 | INFO     |    Tamaño archivo: 0.91 MB
+2025-12-13 11:00:36 | INFO     |    Columnas: ['fecha', 'producto', 'categoria', 'cantidad', 'precio_unitario', 'total', 'cliente_id', 'region', 'vendedor']
+2025-12-13 11:00:36 | DEBUG    | Tipos de datos originales:
+2025-12-13 11:00:36 | DEBUG    |    fecha: object
+2025-12-13 11:00:36 | DEBUG    |    producto: object
+2025-12-13 11:00:36 | DEBUG    |    categoria: object
+2025-12-13 11:00:36 | DEBUG    |    cantidad: int64
+2025-12-13 11:00:36 | DEBUG    |    precio_unitario: float64
+2025-12-13 11:00:36 | DEBUG    |    total: float64
+2025-12-13 11:00:36 | DEBUG    |    cliente_id: object
+2025-12-13 11:00:36 | DEBUG    |    region: object
+2025-12-13 11:00:36 | DEBUG    |    vendedor: object
+2025-12-13 11:00:36 | INFO     | ============================================================
+2025-12-13 11:00:36 | INFO     | FASE: TRANSFORM
+2025-12-13 11:00:36 | INFO     | ============================================================
+2025-12-13 11:00:36 | INFO     |    Strings limpiados: 402
+2025-12-13 11:00:37 | INFO     |    Fechas convertidas (problemas: 0)
+2025-12-13 11:00:37 | INFO     |    Valores negativos corregidos: 50
+2025-12-13 11:00:37 | DEBUG    |    Nulls por columna:
+2025-12-13 11:00:37 | INFO     |    Valores nulos tratados: 0
+2025-12-13 11:00:37 | INFO     |    Duplicados eliminados: 50
+2025-12-13 11:00:37 | INFO     |    Registros rechazados: 0
+2025-12-13 11:00:37 | INFO     |    Metadatos añadidos
+2025-12-13 11:00:37 | INFO     | ----------------------------------------
+2025-12-13 11:00:37 | INFO     | Resumen de Transformación:
+2025-12-13 11:00:37 | INFO     |    Registros originales: 10,050
+2025-12-13 11:00:37 | INFO     |    Registros finales: 10,000
+2025-12-13 11:00:37 | INFO     |    Tasa de rechazo: 0.00%
+2025-12-13 11:00:37 | INFO     | ============================================================
+2025-12-13 11:00:37 | INFO     | FASE: LOAD
+2025-12-13 11:00:37 | INFO     | ============================================================
+2025-12-13 11:00:37 | INFO     | Conectando a MySQL: localhost:3306
+2025-12-13 11:00:37 | INFO     | ✅ Conexión exitosa - MySQL Server v8.4.7
+2025-12-13 11:00:37 | INFO     |    Base de datos: etl_ventas
+2025-12-13 11:00:37 | INFO     | Verificando/creando tablas...
+2025-12-13 11:00:37 | ERROR    | Error ejecutando query: 1050 (42S01): Table 'etl_log' already exists
+2025-12-13 11:00:37 | ERROR    | Error ejecutando query: 1050 (42S01): Table 'ventas_rejected' already exists
+2025-12-13 11:00:37 | INFO     |    Tablas verificadas/creadas
+2025-12-13 11:00:37 | INFO     | Truncando tabla ventas...
+2025-12-13 11:00:38 | INFO     | Insertando 10,000 registros (batch size: 1000)...
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 10.0% (1,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 20.0% (2,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 30.0% (3,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 40.0% (4,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 50.0% (5,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 60.0% (6,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 70.0% (7,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 80.0% (8,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 90.0% (9,000 registros)
+2025-12-13 11:00:38 | DEBUG    |    Progreso: 100.0% (10,000 registros)
+2025-12-13 11:00:38 | INFO     | ✅ Registros insertados: 10,000
+2025-12-13 11:00:38 | INFO     |    Total en tabla ventas: 10,000
+2025-12-13 11:00:38 | INFO     | Conexión a MySQL cerrada
+2025-12-13 11:00:38 | INFO     | ************************************************************
+2025-12-13 11:00:38 | INFO     | RESUMEN DE EJECUCIÓN
+2025-12-13 11:00:38 | INFO     | ************************************************************
+2025-12-13 11:00:38 | INFO     | Estado: COMPLETED
+2025-12-13 11:00:38 | INFO     | Duración total: 1.63 segundos
+2025-12-13 11:00:38 | INFO     |    EXTRACT: 0.01s
+2025-12-13 11:00:38 | INFO     |    TRANSFORM: 1.19s
+2025-12-13 11:00:38 | INFO     |    LOAD: 0.43s
+2025-12-13 11:00:38 | INFO     | ************************************************************
+2025-12-13 11:00:38 | INFO     | ✅ ETL completado exitosamente
